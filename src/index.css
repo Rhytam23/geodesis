@@ -163,3 +163,8 @@ body {
 .simulator-slider {
   accent-color: #14532D;
 }
+
+/* The map's own layer panel replaces Leaflet's duplicate one. */
+.leaflet-professional .leaflet-control-layers {
+  display: none;
+}

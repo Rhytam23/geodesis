@@ -91,12 +91,12 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             </Link>
 
             {user && (
-              <button onClick={handleLogout} className="hidden md:flex items-center gap-1.5 text-sm text-red-600 hover:text-red-700 px-3">
+              <button onClick={handleLogout} aria-label="Log out" className="hidden md:flex items-center gap-1.5 text-sm text-red-600 hover:text-red-700 px-3">
                 <LogOut className="w-4 h-4" />
               </button>
             )}
 
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-2">
+            <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-3" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>

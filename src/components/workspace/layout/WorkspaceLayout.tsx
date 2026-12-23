@@ -59,11 +59,11 @@ export const WorkspaceLayout: React.FC = () => {
 
       <div className="flex-1 flex flex-col overflow-hidden min-h-0">
         {/* Main 3-column area */}
-        <div className="flex-1 flex min-h-0">
+        <div className="relative flex-1 flex min-h-0">
           {/* Left Sidebar */}
           <div 
             className={`border-r border-[var(--geodesis-border)] bg-white transition-all duration-200 flex-shrink-0 overflow-auto ${
-              workspaceState.sidebarCollapsed ? 'w-0' : 'w-72'
+              workspaceState.sidebarCollapsed ? 'w-0' : 'w-72 max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-[1050] max-md:shadow-xl'
             }`}
           >
             {!workspaceState.sidebarCollapsed && (
@@ -84,7 +84,7 @@ export const WorkspaceLayout: React.FC = () => {
           {/* Right Panel */}
           <div 
             className={`border-l border-[var(--geodesis-border)] bg-white transition-all duration-200 flex-shrink-0 overflow-auto ${
-              workspaceState.rightPanelCollapsed ? 'w-0' : 'w-80'
+              workspaceState.rightPanelCollapsed ? 'w-0' : 'w-80 max-w-full max-md:absolute max-md:inset-y-0 max-md:right-0 max-md:z-[1050] max-md:shadow-xl'
             }`}
           >
             {!workspaceState.rightPanelCollapsed && (
@@ -100,13 +100,21 @@ export const WorkspaceLayout: React.FC = () => {
       </div>
 
       {/* Collapse controls */}
-      <div className="fixed bottom-20 left-3 z-50 flex flex-col gap-1 text-xs">
+      <div className="fixed top-1/2 left-3 right-3 z-[1040] flex justify-between text-xs pointer-events-none">
         {workspaceState.sidebarCollapsed && (
           <button 
             onClick={toggleSidebar}
-            className="px-2 py-1 bg-white border border-[var(--geodesis-border)] rounded text-[var(--geodesis-text-muted)] hover:text-[var(--geodesis-text-primary)]"
+            className="pointer-events-auto px-3 py-2 bg-white border border-[var(--geodesis-border)] rounded shadow-sm text-[var(--geodesis-text-secondary)] hover:text-[var(--geodesis-text-primary)]"
           >
             Show Sidebar
+          </button>
+        )}
+        {workspaceState.rightPanelCollapsed && (
+          <button
+            onClick={toggleRightPanel}
+            className="pointer-events-auto ml-auto px-3 py-2 bg-white border border-[var(--geodesis-border)] rounded shadow-sm text-[var(--geodesis-text-secondary)] hover:text-[var(--geodesis-text-primary)]"
+          >
+            Show Insights
           </button>
         )}
       </div>

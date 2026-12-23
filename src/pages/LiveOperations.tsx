@@ -147,19 +147,23 @@ export default function LiveOperations() {
                   value={newAlert.recipient}
                   onChange={(e) => setNewAlert({...newAlert, recipient: e.target.value})}
                   className="w-full border border-slate-300 rounded-3xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-600" 
-                  placeholder="Recipient name" 
+                  placeholder="Recipient name"
+                  aria-label="Recipient name" 
                 />
                 <input 
                   value={newAlert.phone}
                   onChange={(e) => setNewAlert({...newAlert, phone: e.target.value})}
                   className="w-full border border-slate-300 rounded-3xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-600" 
-                  placeholder="+84 9xx xxx xxx" 
+                  type="tel"
+                  placeholder="+84 9xx xxx xxx"
+                  aria-label="Phone number" 
                 />
                 <textarea 
                   value={newAlert.message}
                   onChange={(e) => setNewAlert({...newAlert, message: e.target.value})}
                   className="w-full border border-slate-300 rounded-3xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-600 min-h-[72px]" 
-                  placeholder="Custom alert text (optional)" 
+                  placeholder="Custom alert text (optional)"
+                  aria-label="Custom alert text (optional)" 
                 />
                 <button 
                   disabled={sending || !newAlert.recipient || !newAlert.phone}

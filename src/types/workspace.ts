@@ -90,11 +90,14 @@ export type UIAction =
   | { type: 'ADD_NOTIFICATION'; payload: UIState['notifications'][0] }
   | { type: 'DISMISS_NOTIFICATION'; payload: string };
 
+// On phones the side panels would cover the map, so they start closed there.
+const isNarrow = typeof window !== 'undefined' && window.innerWidth < 768;
+
 // Default values (mock data)
 export const DEFAULT_WORKSPACE_STATE: WorkspaceState = {
   activeTab: 'workspace',
-  sidebarCollapsed: false,
-  rightPanelCollapsed: false,
+  sidebarCollapsed: isNarrow,
+  rightPanelCollapsed: isNarrow,
   activePanelMode: 'current',
   isLoading: false,
   error: null,

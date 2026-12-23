@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useDemoMode, DemoScenario } from '../context/DemoModeContext';
 import { Play, X } from 'lucide-react';
 
@@ -13,11 +14,13 @@ const SCENARIOS: { id: DemoScenario; label: string; color: string }[] = [
 export default function DemoModeSelector() {
   const { isDemoMode, currentScenario, setScenario, exitDemoMode, toggleDemoMode } = useDemoMode();
   const [, setIsOpen] = useState(false);
+  // The workspace has a timeline along the bottom edge, which must stay reachable.
+  const onWorkspace = useLocation().pathname === '/workspace';
 
   const current = SCENARIOS.find(s => s.id === currentScenario);
 
   return (
-    <div className="fixed bottom-4 right-4 z-[9999] font-sans">
+    <div className={`fixed z-[9999] font-sans ${onWorkspace ? 'bottom-28 left-1/2 -translate-x-1/2' : 'bottom-4 right-4'}`}>
       {!isDemoMode ? (
         <button
           onClick={toggleDemoMode}
@@ -34,7 +37,7 @@ export default function DemoModeSelector() {
               <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
               DEMO MODE ACTIVE
             </div>
-            <button onClick={exitDemoMode} className="text-white/80 hover:text-white">
+            <button onClick={exitDemoMode} aria-label="Exit demo mode" className="text-white/80 hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
