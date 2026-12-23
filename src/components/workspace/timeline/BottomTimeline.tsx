@@ -112,7 +112,7 @@ export const BottomTimeline: React.FC = () => {
         </div>
 
         {/* Current year indicator */}
-        <div className="flex items-center gap-2 text-xs flex-shrink-0 font-medium text-[var(--geodesis-text-secondary)]">
+        <div className="hidden sm:flex items-center gap-2 text-xs flex-shrink-0 font-medium text-[var(--geodesis-text-secondary)]">
           <span className="font-mono px-2.5 py-0.5 bg-slate-100 rounded text-[var(--geodesis-primary)] font-semibold">
             {currentYear}
           </span>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { 
   MapContainer, TileLayer, CircleMarker, Popup, LayersControl, 
-  LayerGroup, Polygon, useMap, useMapEvents, ScaleControl 
+  LayerGroup, Polygon, useMap, useMapEvents, ScaleControl, ZoomControl 
 } from 'react-leaflet';
 import { provinces } from '../data/mockData';
 import L from 'leaflet';
@@ -171,6 +171,7 @@ export default function ProfessionalGISMap({ onLocationSelect, selectedLocation,
         zoom={8.2}
         minZoom={6}
         maxZoom={18}
+        zoomControl={false}
         style={{ height: '100%', width: '100%', background: '#e0e7ff' }}
         className="z-0 leaflet-professional"
       >
@@ -184,6 +185,7 @@ export default function ProfessionalGISMap({ onLocationSelect, selectedLocation,
         <MapController selectedLocation={selectedLocation} />
         <ClickHandler onLocationSelect={onLocationSelect} />
         <ScaleControl position="bottomleft" />
+        <ZoomControl position="bottomleft" />
 
         {/* ADMINISTRATIVE BOUNDARIES */}
         <LayersControl position="topright">
@@ -359,7 +361,7 @@ export default function ProfessionalGISMap({ onLocationSelect, selectedLocation,
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-4 right-4 z-[999] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3 text-xs shadow-sm w-[158px]">
+      <div className="hidden sm:block absolute bottom-6 right-4 z-[999] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3 text-xs shadow-sm w-[158px]">
         <div className="font-semibold text-emerald-800 text-[10px] mb-1.5">LEGEND</div>
         <div className="space-y-1 text-[10px]">
           <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-red-600"></div> High Salinity (&gt;7)</div>
@@ -367,11 +369,6 @@ export default function ProfessionalGISMap({ onLocationSelect, selectedLocation,
           <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-emerald-500"></div> Low (&lt;4)</div>
           <div className="pt-1 border-t mt-1 text-emerald-700">Green = Province boundary</div>
         </div>
-      </div>
-
-      {/* Status bar */}
-      <div className="absolute bottom-3 left-3 bg-white/95 text-[10px] px-3 py-px rounded-xl border border-slate-200 text-slate-500 z-[999]">
-        Vietnam • Mekong Delta • Leaflet
       </div>
     </div>
   );

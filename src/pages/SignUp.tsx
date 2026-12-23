@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useRole, UserRole } from '../context/RoleContext';
 import { ArrowRight, Check } from 'lucide-react';
 
@@ -86,8 +86,9 @@ export default function SignUp() {
           {/* Form Fields */}
           <div className="space-y-5">
             <div>
-              <label className="text-sm font-semibold block mb-1.5 text-slate-700">Full Name</label>
+              <label htmlFor="signup-name" className="text-sm font-semibold block mb-1.5 text-slate-700">Full Name</label>
               <input 
+                id="signup-name"
                 value={name} 
                 onChange={e => { setName(e.target.value); if (errors.name) setErrors({...errors, name: undefined}); }} 
                 required 
@@ -98,8 +99,9 @@ export default function SignUp() {
             </div>
 
             <div>
-              <label className="text-sm font-semibold block mb-1.5 text-slate-700">Organization / Farm</label>
+              <label htmlFor="signup-org" className="text-sm font-semibold block mb-1.5 text-slate-700">Organization / Farm</label>
               <input 
+                id="signup-org"
                 value={org} 
                 onChange={e => setOrg(e.target.value)} 
                 placeholder="Chau Doc Cooperative" 
@@ -108,8 +110,9 @@ export default function SignUp() {
             </div>
 
             <div>
-              <label className="text-sm font-semibold block mb-1.5 text-slate-700">Work Email</label>
+              <label htmlFor="signup-email" className="text-sm font-semibold block mb-1.5 text-slate-700">Work Email</label>
               <input 
+                id="signup-email"
                 type="email" 
                 value={email} 
                 onChange={e => { setEmail(e.target.value); if (errors.email) setErrors({...errors, email: undefined}); }} 
@@ -133,7 +136,7 @@ export default function SignUp() {
           </div>
 
           <div className="text-center mt-5 text-xs text-slate-500">
-            Already have an account? <a href="/mission-control" className="text-emerald-700 font-medium">Sign in</a>
+            Already have an account? <Link to="/mission-control" className="text-emerald-700 font-medium">Continue to the demo</Link>
           </div>
         </form>
         
